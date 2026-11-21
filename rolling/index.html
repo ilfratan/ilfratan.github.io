@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>Fernando Fratantoni · Rolling Stone | IL FRATAN</title>
+<meta name="description" content="Las notas, entrevistas y crónicas de Fernando Fratantoni en Rolling Stone Argentina.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IL FRATAN · Mis notas en Rolling Stone">
+<meta property="og:description" content="Entrevistas, crónicas, perfiles e historias de discos. Archivo de Fernando Fratantoni.">
+<meta property="og:url" content="https://ilfratan.github.io/rolling/">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;900&display=swap');
+:root{--bg:#0b0b0b;--panel:#191617;--ink:#f2eee7;--muted:#b8ada9;--accent:#ed596b;--border:#42383a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 'DM Sans',Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:750px;margin:auto;padding:0 22px}
+header{padding:21px 0;border-bottom:1px solid var(--border)}
+.brand{display:inline-block;text-decoration:none;font:900 29px/1 'Playfair Display',Georgia,serif;letter-spacing:-1.1px}
+.brand small{display:block;margin-top:8px;font:700 9px/1.1 'DM Sans',Arial,sans-serif;letter-spacing:2px;color:var(--muted)}
+.hero{padding:51px 0 38px}
+.eyebrow{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+h1{font:900 clamp(40px,8vw,67px)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-1.5px;margin:13px 0 18px}
+h1 em{font-style:normal;color:var(--accent)}
+.intro{max-width:560px;color:#c9beba;margin:0 0 22px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action{display:inline-block;padding:11px 16px;border:1px solid #75555b;color:#fff;text-decoration:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.action:hover,.action:focus-visible{background:#29181c;border-color:var(--accent)}
+.action.primary{background:#b71d35;border-color:#b71d35}
+.action.primary:hover{background:#d02d45}
+.search-bar{position:sticky;top:0;z-index:5;padding:15px 0;background:rgba(11,11,11,.97);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.search-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input{flex:1 1 230px;min-width:0;width:100%;background:#1a1617;border:1px solid #60484c;color:#fff;padding:12px 14px;font:inherit;border-radius:0;outline:none}
+input:focus{border-color:var(--accent)}
+input::placeholder{color:#a99a98}
+#count{color:var(--muted);font-size:12px;white-space:nowrap}
+main{padding:15px 0 65px}
+.year{display:flex;gap:14px;align-items:center;margin:34px 0 10px;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--accent)}
+.year:after{content:"";flex:1;height:1px;background:var(--border)}
+.article{display:flex;gap:18px;justify-content:space-between;align-items:start;padding:17px 4px 18px 0;border-bottom:1px solid var(--border);text-decoration:none}
+.article:hover,.article:focus-visible{background:#1c1416;outline:none}
+.article-title{display:block;font:700 clamp(19px,4.5vw,23px)/1.25 'Playfair Display',Georgia,serif;letter-spacing:-.2px}
+.article:hover .article-title,.article:focus-visible .article-title{color:#ffbac4}
+.article-date{display:block;margin-top:8px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.arrow{flex:none;color:var(--accent);font-size:20px;line-height:1.2}
+.empty{padding:25px 0;color:var(--muted)}
+footer{padding:30px 0 42px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+footer a{color:#fff;text-underline-offset:3px}
+@media(max-width:520px){.hero{padding-top:40px}h1{letter-spacing:-1px}.search-inner{gap:9px}#count{font-size:11px}.article{padding:15px 1px 16px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/" aria-label="IL FRATAN, sitio principal">IL FRATAN<small>FERNANDO FRATANTONI</small></a></div></header>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Periodismo / Archivo</div>
+<h1>Mis notas en<br><em>Rolling Stone.</em></h1>
+<p class="intro">Entrevistas, perfiles, crónicas e historias de discos. Un archivo de mis trabajos para Rolling Stone Argentina, con enlaces a las publicaciones originales.</p>
+<div class="actions">
+<a class="action primary" href="/">Ver portfolio completo ↗</a>
+<a class="action" href="mailto:fernando.fratantoni@gmail.com">Contacto ↗</a>
+</div>
+</div></section>
+<div class="search-bar"><div class="wrap"><div class="search-inner">
+<input type="search" id="search" placeholder="Buscar artista, disco o tema…" aria-label="Buscar notas" autocomplete="off">
+<span id="count" aria-live="polite">Cargando notas…</span>
+</div></div></div>
+<main class="wrap"><div id="articles" aria-label="Archivo de notas"></div></main>
+<footer><div class="wrap">IL FRATAN · <a href="/">Web completa</a> · <a href="mailto:fernando.fratantoni@gmail.com">Escribime</a></div></footer>
+<script>
+(function(){
+  'use strict';
+  var box=document.getElementById('articles'),input=document.getElementById('search'),counter=document.getElementById('count');
+  var entries=[];
+  var months=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  function stamp(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+    if(!m || Number(m[2])<1 || Number(m[2])>12)return 'FECHA NO DISPONIBLE';
+    return m[3]+' '+months[Number(m[2])-1]+' '+m[1];
+  }
+  function draw(){
+    var term=input.value.trim().toLocaleLowerCase('es');
+    var found=entries.filter(function(x){return x.key.includes(term)});
+    counter.textContent=found.length+(found.length===1?' nota':' notas');
+    box.replaceChildren();
+    if(!found.length){
+      var empty=document.createElement('p');empty.className='empty';empty.textContent='No hay notas que coincidan con esa búsqueda.';box.appendChild(empty);return;
+    }
+    var year='';
+    found.forEach(function(a){
+      var group=/^\d{4}/.test(a.date)?a.date.slice(0,4):'Sin fecha';
+      if(group!==year){
+        var heading=document.createElement('h2');heading.className='year';heading.textContent=group;box.appendChild(heading);year=group;
+      }
+      var row=document.createElement('a');row.className='article';row.href=a.url;row.target='_blank';row.rel='noopener noreferrer';
+      var info=document.createElement('span');
+      var heading2=document.createElement('span');heading2.className='article-title';heading2.textContent=a.title;
+      var time=document.createElement('span');time.className='article-date';time.textContent=stamp(a.date);
+      var arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');
+      info.append(heading2,time);row.append(info,arrow);box.appendChild(row);
+    });
+  }
+  fetch('../index.html',{cache:'no-store'}).then(function(response){
+    if(!response.ok)throw new Error('Archivo no disponible');return response.text();
+  }).then(function(markup){
+    var doc=new DOMParser().parseFromString(markup,'text/html');
+    var seen=new Set();
+    doc.querySelectorAll('article.story').forEach(function(card){
+      var title=card.querySelector('h3'),link=card.querySelector('a[href]');
+      if(!title||!link)return;
+      var url=link.getAttribute('href')||'';
+      if(!/^https:\/\//.test(url)||seen.has(url))return;
+      seen.add(url);
+      var name=title.textContent.trim(),date=card.getAttribute('data-date')||'';
+      entries.push({title:name,date:date,url:url,key:(name+' '+(card.getAttribute('data-search')||'')).toLocaleLowerCase('es')});
+    });
+    entries.sort(function(a,b){return b.date.localeCompare(a.date)});
+    draw();
+  }).catch(function(){
+    counter.textContent='Archivo temporalmente no disponible';
+    var e=document.createElement('p');e.className='empty';e.textContent='No pude cargar la lista de notas. Podés ver el archivo en el portfolio completo.';
+    box.replaceChildren(e);
+  });
+  input.addEventListener('input',draw);
+}());
+</script>
+</body>
+</html>
